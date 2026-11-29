@@ -1,0 +1,5 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_device_admin,device,model_device,base.group_system,1,1,1,1
+access_device_request_admin,device_request,model_device_request,base.group_system,1,1,1,1
+access_device,device,model_device,base.group_user,1,0,0,0
+access_device_request,device_request,model_device_request,base.group_user,1,0,0,0

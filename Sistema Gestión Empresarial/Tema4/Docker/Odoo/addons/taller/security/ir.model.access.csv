@@ -1,0 +1,9 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_ordenador_admin,ordenador,model_ordenador,base.group_system,1,1,1,1
+access_placa_base_admin,placa base,model_placa_base,base.group_system,1,1,1,1
+access_cpu_admin,cpu,model_cpu,base.group_system,1,1,1,1
+access_ram_admin,ram,model_ram,base.group_system,1,1,1,1
+access_ordenador,ordenador,model_ordenador,base.group_user,1,1,1,0
+access_placa_base,placa base,model_placa_base,base.group_user,1,0,0,0
+access_cpu,cpu,model_cpu,base.group_user,1,0,0,0
+access_ram,ram,model_ram,base.group_user,1,0,0,0

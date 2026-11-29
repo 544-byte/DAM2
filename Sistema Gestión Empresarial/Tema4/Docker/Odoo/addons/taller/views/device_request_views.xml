@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="device_request_view_list" model="ir.ui.view">
+        <field name="name">device.request.list</field>
+        <field name="model">device.request</field>
+        <field name="arch" type="xml">
+            <list string="device_request">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="device_request_view_form" model="ir.ui.view">
+        <field name="name">device.request.form</field>
+        <field name="model">device.request</field>
+        <field name="arch" type="xml">
+            <form string="device_request">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="device_request_view_search" model="ir.ui.view">
+        <field name="name">device.request.search</field>
+        <field name="model">device.request</field>
+        <field name="arch" type="xml">
+            <search string="Device Request">
+                <field name="device_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="device_request_action" model="ir.actions.act_window">
+        <field name="name">device request action</field>
+        <field name="res_model">device.request</field>
+        <field name="view_mode">list,form,search</field>
+    </record>
+
+    <menuitem id="device_request_menu_root" name="Device Request">
+        <menuitem id="device_request_first_level_menu" name="Menu">
+            <menuitem id="device_request_first_level_action" action="device_request_action"/>
+        </menuitem>
+    </menuitem>
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pizzeria_user,Pizzeria pizza,model_pizzeria_pizza,base.group_user,1,1,1,1
+access_pizzeria_ingrediente_user,Pizzeria ingrediente,model_pizzeria_ingrediente,base.group_user,1,1,1,1
+access_pizzeria_user_admin,Pizzeria pizza Admin,model_pizzeria_pizza,base.group_system,1,0,0,0
+access_pizzeria_ingrediente_user_admin,Pizzeria ingrediente Admin,model_pizzeria_ingrediente,base.group_system,1,0,0,0

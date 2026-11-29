@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ordenador_view_list" model="ir.ui.view">
+        <field name="name">ordenador.list</field>
+        <field name="model">ordenador</field>
+        <field name="arch" type="xml">
+            <list string="Ordenadores">
+                <field name="name"/>
+                <field name="serial_number"/>
+                <field name="customer_id"/>
+                <field name="cpu_id"/>
+                <field name="mb_id"/>
+                <field name="ram_id"/>
+                <field name="state"/>
+                <field name="entry_date"/>
+                <field name="estimated_days"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ordenador_view_form" model="ir.ui.view">
+        <field name="name">ordenador.form</field>
+        <field name="model">ordenador</field>
+        <field name="arch" type="xml">
+            <form string="Ordenador">
+                <header>
+                    <button name="action_diagnosticar" type="object" string="Iniciar diagnóstico" invisible="state != 'pendiente'" class="oe_highlight"/>
+                    <button name="action_reparar" type="object" string="Iniciar reparación" invisible="state != 'diagnostico'"/>
+                    <button name="action_reparado" type="object" string="Marcar reparado" invisible="state != 'reparacion'"/>
+                    <button name="action_entregar" type="object" string="Entregar" invisible="state != 'reparado'" class="oe_highlight"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pendiente,diagnostico,reparacion,reparado,entregado"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="serial_number"/>
+                            <field name="customer_id"/>
+                            <field name="operating_system"/>
+                        </group>
+                        <group>
+                            <field name="cpu_id"/>
+                            <field name="mb_id"/>
+                            <field name="ram_id"/>
+                            <field name="storage"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Fechas">
+                            <group>
+                                <field name="entry_date"/>
+                                <field name="diagnosis_date"/>
+                                <field name="delivery_date"/>
+                                <field name="estimated_days" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Diagnóstico">
+                            <field name="description"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="ordenador_view_search" model="ir.ui.view">
+        <field name="name">ordenador.search</field>
+        <field name="model">ordenador</field>
+        <field name="arch" type="xml">
+            <search string="Buscar ordenadores">
+                <field name="name"/>
+                <field name="serial_number"/>
+                <field name="customer_id"/>
+                <field name="cpu_id"/>
+                <filter name="pending_filter" string="Pendientes" domain="[('state', '=', 'pendiente')]"/>
+                <filter name="repairing_filter" string="En reparación" domain="[('state', '=', 'reparacion')]"/>
+                <filter name="delivered_filter" string="Entregado" domain="[('state', '=', 'entregado')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="ordenador_action" model="ir.actions.act_window">
+        <field name="name">Ordenadores</field>
+        <field name="res_model">ordenador</field>
+        <field name="view_mode">list,form,search</field>
+    </record>
+
+    <menuitem id="taller_menu_root" name="Taller"/>
+    <menuitem id="ordenador_menu" name="Ordenadores" parent="taller_menu_root" action="ordenador_action"/>
+</odoo>

@@ -1,0 +1,56 @@
+<odoo>
+    <record id="view_pizza_list" model="ir.ui.view">
+        <field name="name">pizzeria_pizza.list</field>
+        <field name="model">pizzeria_pizza</field>
+        <field name="arch" type="xml">
+            <list string="Pizzas">
+                <field name="name"/>
+                <field name="precio"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pizzeria_pizza_form" model="ir.ui.view">
+        <field name="name">pizzeria_pizza.form</field>
+        <field name="model">pizzeria_pizza</field>
+        <field name="arch" type="xml">
+        <form string="Formulario Pizza">
+            <sheet>
+                <group>
+                    <field name="name"/>
+                    <field name="precio"/>
+                    <field name="precio_iva"/>
+                </group>
+                <group>
+                    <field name="ingrediente_ids"/>
+                    <field name="the_ingrediente_id"/>
+                </group>
+            </sheet>
+        </form>
+        </field>
+    </record>
+
+    <record id="view_pizzeria_pizza_search" model="ir.ui.view">
+        <field name="name">pizzeria_pizza.search</field>
+        <field name="model">pizzeria_pizza</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Pizza">
+                <field name="name"/>
+                <filter string="Champiñones" name="champinones_filter" domain="[('name','=','champiñones')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="id_pizza_action" model="ir.actions.act_window">
+        <field name="name">Pizza action</field>
+        <field name="res_model">pizzeria_pizza</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_pizzeria_root" name="Pizzeria" sequence="10"/>
+
+    <menuitem id="menu_pizza" name="Pizza"
+        parent="menu_pizzeria_root"
+        action="id_pizza_action"
+        sequence="10"/>
+</odoo>

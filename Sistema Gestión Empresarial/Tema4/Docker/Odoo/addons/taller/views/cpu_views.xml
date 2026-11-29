@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cpu_view_list" model="ir.ui.view">
+        <field name="name">cpu.list</field>
+        <field name="model">cpu</field>
+        <field name="arch" type="xml">
+            <list string="Procesadores">
+                <field name="name"/>
+                <field name="manufacturer"/>
+                <field name="socket"/>
+                <field name="speed"/>
+                <field name="cores"/>
+                <field name="threads"/>
+                <field name="price"/>
+                <field name="state"/>
+                <field name="ordenador_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="cpu_view_form" model="ir.ui.view">
+        <field name="name">cpu.form</field>
+        <field name="model">cpu</field>
+        <field name="arch" type="xml">
+            <form string="Procesador">
+                <header>
+                    <button name="action_disponible" type="object" string="Marcar disponible" invisible="state != 'nuevo'" class="oe_highlight"/>
+                    <button name="action_instalada" type="object" string="Marcar instalada" invisible="state != 'disponible'"/>
+                    <button name="action_averiado" type="object" string="Marcar averiada" invisible="state == 'averiado'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="nuevo,disponible,instalada,averiado"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="manufacturer"/>
+                            <field name="socket"/>
+                            <field name="speed"/>
+                        </group>
+                        <group>
+                            <field name="cores"/>
+                            <field name="threads"/>
+                            <field name="integrated_graphics"/>
+                            <field name="price"/>
+                            <field name="ordenador_count" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Garantía">
+                            <group>
+                                <field name="purchase_date"/>
+                                <field name="warranty_end"/>
+                            </group>
+                        </page>
+                        <page string="Descripción">
+                            <field name="description"/>
+                        </page>
+                        <page string="Ordenadores">
+                            <field name="ordenador_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="serial_number"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="cpu_view_search" model="ir.ui.view">
+        <field name="name">cpu.search</field>
+        <field name="model">cpu</field>
+        <field name="arch" type="xml">
+            <search string="Buscar procesadores">
+                <field name="name"/>
+                <field name="manufacturer"/>
+                <field name="socket"/>
+                <filter name="available" string="Disponibles" domain="[('state', '=', 'disponible')]"/>
+                <filter name="intel" string="Intel" domain="[('manufacturer', '=', 'intel')]"/>
+                <filter name="amd" string="AMD" domain="[('manufacturer', '=', 'amd')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_state" string="Estado" context="{'group_by': 'state'}"/>
+                    <filter name="group_manufacturer" string="Fabricante" context="{'group_by': 'manufacturer'}"/>
+                    <filter name="group_socket" string="Socket" context="{'group_by': 'socket'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="cpu_action" model="ir.actions.act_window">
+        <field name="name">Procesadores</field>
+        <field name="res_model">cpu</field>
+        <field name="view_mode">list,form,search</field>
+    </record>
+
+    <menuitem id="cpu_menu" name="Procesadores" parent="taller_menu_root" action="cpu_action"/>
+</odoo>
