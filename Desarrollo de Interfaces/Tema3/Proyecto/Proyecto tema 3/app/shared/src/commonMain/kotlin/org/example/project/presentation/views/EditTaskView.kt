@@ -53,45 +53,8 @@ import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.scope.ScopeID
 
 @Composable
-fun EditTaskView(
+expect fun EditTaskView(
     viewModel: EditTaskViewModel = koinViewModel(),
     taskId: String,
     onNavigateBack : () -> Unit
-){
-    val uiState = viewModel.uiState.collectAsState().value
-
-    var title by remember { mutableStateOf("Lorem Ipsum") }
-    var description by remember { mutableStateOf("Lorem Ipsum") }
-
-    Column(
-        Modifier.fillMaxSize().padding(20.dp).padding(top = 40.dp),
-        verticalArrangement = Arrangement.SpaceBetween,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Column(
-            verticalArrangement = Arrangement.spacedBy(30.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            FieldEdit("Título", title)
-            FieldEdit("Descripción", description)
-        }
-        Row(Modifier.fillMaxWidth().padding(20.dp,30.dp),horizontalArrangement = Arrangement.End) {
-            IconButton(
-                {onNavigateBack()},
-                Modifier.size(55.dp),
-                colors = IconButtonDefaults.iconButtonColors().copy(containerColor = LavenderPrimary, contentColor = LavenderBackground)
-            ){
-                Icon(Icons.Default.Save,"", Modifier.padding(12.dp).fillMaxSize())
-            }
-            Spacer(Modifier.width(20.dp))
-            IconButton(
-                {onNavigateBack()},
-                Modifier.size(55.dp),
-                colors = IconButtonDefaults.iconButtonColors().copy(containerColor = LavenderPrimaryContainer, contentColor = LavenderOutline)
-            ){
-                Icon(Icons.Default.DeleteOutline,"", Modifier.padding(12.dp).fillMaxSize())
-            }
-        }
-    }
-}
-
+)

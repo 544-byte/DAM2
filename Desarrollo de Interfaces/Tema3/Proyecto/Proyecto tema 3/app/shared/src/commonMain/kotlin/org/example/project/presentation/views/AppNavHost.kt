@@ -20,13 +20,14 @@ import kotlin.collections.listOf
 
 enum class Views(
     val route: String,
-    val icono: ImageVector
+    val icon: ImageVector,
+    val viewName : String
 ) {
-    HOME("home",  Icons.Default.Home),
-    CALENDAR("calendar",  Icons.Default.CalendarMonth),
-    TASKS("tasks", Icons.Default.Checklist),
-    PROJECTS("projects",  Icons.Default.Workspaces),
-    JOURNAL("journal",  Icons.Default.MenuBook)
+    HOME("home",  Icons.Default.Home,"Home"),
+    CALENDAR("calendar",  Icons.Default.CalendarMonth, "Calendar"),
+    TASKS("tasks", Icons.Default.Checklist, "Tasks"),
+    PROJECTS("projects",  Icons.Default.Workspaces, "Projects"),
+    JOURNAL("journal",  Icons.Default.MenuBook, "Journal")
 }
 
 fun NavHostController.navToView(ruta: String) {
@@ -41,7 +42,7 @@ fun NavHostController.navToView(ruta: String) {
 
 
 @Composable
-fun NavController(
+fun AppNavHost(
     navController: NavHostController,
     modifier : Modifier = Modifier
 ) {
@@ -52,10 +53,12 @@ fun NavController(
     ) {
         composable(Views.HOME.route) {
             HomeView(
-                gotoNewEvent = {navController.navigate("newEvent")}
+                gotoNewEvent = {navController.navigate("newEvent")},
+                gotoEditTask = {navController.navigate(Views.TASKS.route)}
             )
         }
         composable(Views.CALENDAR.route) {
+            CalendarView()
         }
         composable(Views.TASKS.route) {
             TasksView(

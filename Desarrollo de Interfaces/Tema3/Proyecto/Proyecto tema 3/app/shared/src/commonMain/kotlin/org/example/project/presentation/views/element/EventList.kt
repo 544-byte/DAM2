@@ -124,7 +124,7 @@ private fun EventItem(
             }
         }
         if (expanded) {
-            Column(Modifier.fillMaxWidth().background(LavenderSecondaryContainer)) {
+            Column(Modifier.fillMaxWidth().background(LavenderBackground)) {
                 Row(Modifier.defaultMinSize(0.dp, 80.dp).padding(10.dp)) {
                     Text(
                         text = event.description.orEmpty(),
@@ -142,7 +142,7 @@ private fun EventItem(
                     }
                     BasicTextField(
                         modifier = Modifier.size(54.dp, 35.dp),
-                        value = min.toString(),
+                        value = if (min == 0) "" else min.toString(),
                         onValueChange = { it : String -> try { min = if (min == 0) it.replace("0","").toInt() else it.toInt() } catch (e: Exception) {if (it.isEmpty()) min = 0}},
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         enabled = alert,

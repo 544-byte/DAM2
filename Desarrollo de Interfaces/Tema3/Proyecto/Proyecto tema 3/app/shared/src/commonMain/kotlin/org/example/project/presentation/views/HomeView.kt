@@ -12,17 +12,8 @@ import org.example.project.presentation.views.element.EventList
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun HomeView(
+expect fun HomeView(
     viewModel: HomeViewModel = koinViewModel(),
-    gotoNewEvent : () -> Unit
-){
-    val uiState = viewModel.uiState.collectAsState().value
-
-    Column(
-        verticalArrangement = Arrangement.spacedBy(20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Calendar(gotoNewEvent)
-        EventList(uiState.items)
-    }
-}
+    gotoNewEvent : () -> Unit,
+    gotoEditTask : (String) -> Unit
+)

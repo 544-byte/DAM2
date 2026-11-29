@@ -56,19 +56,7 @@ import org.example.project.presentation.views.theme.LavenderPrimaryContainer
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun TasksView(
+expect fun TasksView(
     viewModel: TasksViewModel = koinViewModel(),
     onNavigateToEdit: (String) -> Unit = {}
-){
-    val uiState = viewModel.uiState.collectAsState().value
-
-    LazyColumn(
-        Modifier.fillMaxSize().padding(20.dp).padding(top = 40.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        items(uiState.items){ task ->
-            Task(task, { onNavigateToEdit(task.id.toString()) })
-        }
-    }
-}
+)

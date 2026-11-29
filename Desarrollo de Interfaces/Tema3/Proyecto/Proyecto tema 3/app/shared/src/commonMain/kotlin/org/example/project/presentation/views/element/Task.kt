@@ -36,7 +36,7 @@ import org.example.project.presentation.views.theme.LavenderBackground
 import org.example.project.presentation.views.theme.LavenderPrimaryContainer
 
 @Composable
-fun Task(task : TaskState, onEditClick : () -> Unit){
+fun Task(task : TaskState, onEditClick : () -> Unit ){
     var completed by remember { mutableStateOf(task.completed) }
     var expanded by remember { mutableStateOf(task.expanded) }
 

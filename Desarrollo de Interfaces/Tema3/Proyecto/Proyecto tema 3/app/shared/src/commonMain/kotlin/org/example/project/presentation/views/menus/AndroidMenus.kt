@@ -2,11 +2,9 @@ package org.example.project.presentation.views.menus
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
@@ -20,18 +18,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import org.example.project.presentation.views.NavController
+import org.example.project.presentation.views.AppNavHost
 import org.example.project.presentation.views.Views
 import org.example.project.presentation.views.navToView
-import org.example.project.presentation.views.theme.AppShapes
-import org.example.project.presentation.views.theme.LavenderPrimary
 import org.example.project.presentation.views.theme.LavenderPrimaryContainer
 
 
@@ -66,7 +61,7 @@ fun AndroidMenu(){
                 Views.entries.forEach { view ->
                     val selected = currentDestination?.hierarchy?.any { it.route == view.route } == true
                     NavigationBarItem(
-                        icon = { Icon(view.icono, contentDescription = "") },
+                        icon = { Icon(view.icon, contentDescription = "") },
                         selected = selected,
                         onClick = { navController.navToView(view.route) }
                     )
@@ -74,6 +69,6 @@ fun AndroidMenu(){
             }
         }
     ) { innerPadding ->
-        NavController(navController,Modifier.padding(innerPadding))
+        AppNavHost(navController,Modifier.padding(innerPadding))
     }
 }
