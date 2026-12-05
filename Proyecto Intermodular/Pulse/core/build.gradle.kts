@@ -1,4 +1,3 @@
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -8,13 +7,6 @@ plugins {
 
 kotlin {
     jvm()
-    js {
-        browser()
-    }
-    @OptIn(ExperimentalWasmDsl::class)
-    wasmJs {
-        browser()
-    }
     android {
        namespace = "com.alejandro.pulse.core"
        compileSdk = libs.versions.android.compileSdk.get().toInt()
@@ -31,7 +23,7 @@ kotlin {
     }
     sourceSets {
         commonMain.dependencies {
-            // put your Multiplatform dependencies here
+
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

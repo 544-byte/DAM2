@@ -78,14 +78,9 @@
                 <field name="name"/>
                 <field name="manufacturer"/>
                 <field name="socket"/>
-                <filter name="available" string="Disponibles" domain="[('state', '=', 'disponible')]"/>
-                <filter name="intel" string="Intel" domain="[('manufacturer', '=', 'intel')]"/>
-                <filter name="amd" string="AMD" domain="[('manufacturer', '=', 'amd')]"/>
-                <group expand="0" string="Agrupar por">
-                    <filter name="group_state" string="Estado" context="{'group_by': 'state'}"/>
-                    <filter name="group_manufacturer" string="Fabricante" context="{'group_by': 'manufacturer'}"/>
-                    <filter name="group_socket" string="Socket" context="{'group_by': 'socket'}"/>
-                </group>
+                <filter name="available_filter" string="Disponibles" domain="[('state', '=', 'disponible')]"/>
+                <filter name="intel_filter" string="Intel" domain="[('manufacturer', '=', 'intel')]"/>
+                <filter name="amd_filter" string="AMD" domain="[('manufacturer', '=', 'amd')]"/>
             </search>
         </field>
     </record>
@@ -93,7 +88,7 @@
     <record id="cpu_action" model="ir.actions.act_window">
         <field name="name">Procesadores</field>
         <field name="res_model">cpu</field>
-        <field name="view_mode">list,form,search</field>
+        <field name="view_mode">list,form</field>
     </record>
 
     <menuitem id="cpu_menu" name="Procesadores" parent="taller_menu_root" action="cpu_action"/>

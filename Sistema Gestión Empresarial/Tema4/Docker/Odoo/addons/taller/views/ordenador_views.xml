@@ -82,7 +82,7 @@
     <record id="ordenador_action" model="ir.actions.act_window">
         <field name="name">Ordenadores</field>
         <field name="res_model">ordenador</field>
-        <field name="view_mode">list,form,search</field>
+        <field name="view_mode">list,form</field>
     </record>
 
     <menuitem id="taller_menu_root" name="Taller"/>

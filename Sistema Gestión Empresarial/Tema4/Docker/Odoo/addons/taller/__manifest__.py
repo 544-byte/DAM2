@@ -9,6 +9,8 @@
         'security/ir.model.access.csv',
         'views/ordenador_views.xml',
         'views/cpu_views.xml',
+        'views/placa_base_views.xml',
+        'views/ram_views.xml',
     ],
     'installable': True,
     'application': True,

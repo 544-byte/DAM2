@@ -15,7 +15,7 @@ import java.util.List;
 public class Main {
     static void main() {
         
-        List<ArrayList> mensajeCompleto = prepararMensaje("src/main/resources/msSg.csv");
+        List<ArrayList> mensajeCompleto = prepararMensaje("src/main/resources/msg.csv");
         if (!mensajeCompleto.isEmpty()) {
             lodeconexion(mensajeCompleto.get(0), mensajeCompleto.get(1), mensajeCompleto.get(2));
         } else {

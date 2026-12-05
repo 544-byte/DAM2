@@ -24,19 +24,6 @@
         </field>
     </record>
 
-<!--
-    <record id="device_view_search" model="ir.ui.view">
-        <field name="name">device.search</field>
-        <field name="model">device</field>
-        <field name="arch" type="xml">
-            <search string="Device">
-                <field name="name"/>
-                <field name="surname"/>
-            </search>
-        </field>
-    </record>
--->
-
     <record id="device_action" model="ir.actions.act_window">
         <field name="name">device action</field>
         <field name="res_model">device</field>

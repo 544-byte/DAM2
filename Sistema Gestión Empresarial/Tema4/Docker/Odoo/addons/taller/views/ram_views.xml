@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ram_view_list" model="ir.ui.view">
+        <field name="name">ram.list</field>
+        <field name="model">ram</field>
+        <field name="arch" type="xml">
+            <list string="Memorias RAM">
+                <field name="name"/>
+                <field name="manufacturer"/>
+                <field name="ddr"/>
+                <field name="capacity"/>
+                <field name="speed"/>
+                <field name="modules"/>
+                <field name="price"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ram_view_form" model="ir.ui.view">
+        <field name="name">ram.form</field>
+        <field name="model">ram</field>
+        <field name="arch" type="xml">
+            <form string="Memoria RAM">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="manufacturer"/>
+                            <field name="ddr"/>
+                            <field name="capacity"/>
+                            <field name="speed"/>
+                        </group>
+                        <group>
+                            <field name="modules"/>
+                            <field name="ecc"/>
+                            <field name="price"/>
+                            <field name="state"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Fechas y descripción">
+                            <group>
+                                <field name="purchase_date"/>
+                                <field name="warranty_end"/>
+                            </group>
+                            <field name="description"/>
+                        </page>
+                        <page string="Ordenadores relacionados">
+                            <field name="ordenador_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="serial_number"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="ram_view_search" model="ir.ui.view">
+        <field name="name">ram.search</field>
+        <field name="model">ram</field>
+        <field name="arch" type="xml">
+            <search string="Buscar memorias RAM">
+                <field name="name"/>
+                <field name="manufacturer"/>
+                <field name="ddr"/>
+                <filter name="available_filter" string="Disponibles" domain="[('state', '=', 'disponible')]"/>
+                <filter name="ddr3_filter" string="DDR3" domain="[('ddr', '=', 'ddr3')]"/>
+                <filter name="ddr4_filter" string="DDR4" domain="[('ddr', '=', 'ddr4')]"/>
+                <filter name="ddr5_filter" string="DDR5" domain="[('ddr', '=', 'ddr5')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="ram_action" model="ir.actions.act_window">
+        <field name="name">Memorias RAM</field>
+        <field name="res_model">ram</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="ram_menu" name="Memorias RAM" parent="taller_menu_root" action="ram_action" sequence="40"/>
+</odoo>

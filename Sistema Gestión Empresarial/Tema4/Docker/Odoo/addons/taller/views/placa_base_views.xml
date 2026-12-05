@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="placa_base_view_list" model="ir.ui.view">
+        <field name="name">placa_base.list</field>
+        <field name="model">placa_base</field>
+        <field name="arch" type="xml">
+            <list string="Placas base">
+                <field name="name"/>
+                <field name="manufacturer"/>
+                <field name="socket"/>
+                <field name="ddr"/>
+                <field name="max_ram"/>
+                <field name="price"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="placa_base_view_form" model="ir.ui.view">
+        <field name="name">placa_base.form</field>
+        <field name="model">placa_base</field>
+        <field name="arch" type="xml">
+            <form string="Placa base">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="manufacturer"/>
+                            <field name="socket"/>
+                            <field name="ddr"/>
+                            <field name="price"/>
+                        </group>
+                        <group>
+                            <field name="max_ram"/>
+                            <field name="sata_ports"/>
+                            <field name="m2_slots"/>
+                            <field name="state"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Fechas y descripción">
+                            <group>
+                                <field name="purchase_date"/>
+                                <field name="warranty_end"/>
+                            </group>
+                            <field name="description"/>
+                        </page>
+                        <page string="Ordenadores relacionados">
+                            <field name="ordenador_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="serial_number"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="placa_base_view_search" model="ir.ui.view">
+        <field name="name">placa_base.search</field>
+        <field name="model">placa_base</field>
+        <field name="arch" type="xml">
+            <search string="Buscar placas base">
+                <field name="name"/>
+                <field name="manufacturer"/>
+                <field name="socket"/>
+                <field name="ddr"/>
+                <filter name="available_filter" string="Disponibles" domain="[('state', '=', 'disponible')]"/>
+                <filter name="intel_socket_filter" string="Socket LGA 1700" domain="[('socket', '=', 'lga1700')]"/>
+                <filter name="amd_am4_filter" string="Socket AM4" domain="[('socket', '=', 'am4')]"/>
+                <filter name="amd_am5_filter" string="Socket AM5" domain="[('socket', '=', 'am5')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="placa_base_action" model="ir.actions.act_window">
+        <field name="name">Placas base</field>
+        <field name="res_model">placa_base</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="placa_base_menu" name="Placas base" parent="taller_menu_root" action="placa_base_action" sequence="30"/>
+</odoo>

@@ -1,0 +1,76 @@
+package com.alejandro.pulse.presentation.view
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DeleteOutline
+import androidx.compose.material.icons.filled.Save
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.alejandro.pulse.presentation.viewmodel.EditTaskViewModel
+import com.alejandro.pulse.presentation.view.element.FieldEdit
+import com.alejandro.pulse.presentation.view.theme.LavenderBackground
+import com.alejandro.pulse.presentation.view.theme.LavenderOutline
+import com.alejandro.pulse.presentation.view.theme.LavenderPrimary
+import com.alejandro.pulse.presentation.view.theme.LavenderPrimaryContainer
+
+@Composable
+actual fun EditTaskView(
+    viewModel: EditTaskViewModel,
+    taskId: String,
+    onNavigateBack : () -> Unit
+){
+    val uiState = viewModel.uiState.collectAsState().value
+
+    var title by remember { mutableStateOf("Lorem Ipsum") }
+    var description by remember { mutableStateOf("Lorem Ipsum") }
+
+    Column(
+        Modifier.fillMaxSize().padding(20.dp).padding(top = 40.dp),
+        verticalArrangement = Arrangement.SpaceBetween,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(30.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            FieldEdit("Título", title)
+            FieldEdit("Descripción", description, singleLine = false)
+        }
+        Row(Modifier.fillMaxWidth().padding(20.dp,30.dp),horizontalArrangement = Arrangement.End) {
+            IconButton(
+                {onNavigateBack()},
+                Modifier.size(55.dp),
+                colors = IconButtonDefaults.iconButtonColors().copy(containerColor = LavenderPrimary, contentColor = LavenderBackground)
+            ){
+                Icon(Icons.Default.Save,"", Modifier.padding(12.dp).fillMaxSize())
+            }
+            Spacer(Modifier.width(20.dp))
+            IconButton(
+                {onNavigateBack()},
+                Modifier.size(55.dp),
+                colors = IconButtonDefaults.iconButtonColors().copy(containerColor = LavenderPrimaryContainer, contentColor = LavenderOutline)
+            ){
+                Icon(Icons.Default.DeleteOutline,"", Modifier.padding(12.dp).fillMaxSize())
+            }
+        }
+    }
+}
+
