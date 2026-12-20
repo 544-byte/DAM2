@@ -12,6 +12,7 @@ public class CocheInterface {
     private static final CocheDAO dao = new CocheDAO();
     private static final ClienteDAO clientes = new ClienteDAO();
     private static final Scanner scan = new Scanner(System.in);
+    private static boolean numberFormatException = false;
     public static void main() {
         int opcion;
         do {
@@ -34,9 +35,17 @@ public class CocheInterface {
         } while (opcion != 0);
     }
     private static void buscar() {
-        System.out.print("Id del coche: ");
-        Coche c = dao.buscarPorId(Integer.parseInt(scan.nextLine()));
-        System.out.println(c != null ? c : "No existe ningún coche con ese id");
+        do {
+            System.out.print("Id del coche: ");
+            try {
+                Coche c = dao.buscarPorId(Integer.parseInt(scan.nextLine()));
+                System.out.println(c != null ? c : "No existe ningún coche con ese id");
+                numberFormatException = false;
+            } catch (NumberFormatException e) {
+                numberFormatException = true;
+                System.out.println("Tienes que introducir un número.");
+            }
+        } while (numberFormatException);
     }
     private static void borrar() {
         System.out.print("Id del coche: ");
@@ -64,17 +73,24 @@ public class CocheInterface {
         modelo = scan.nextLine();
         System.out.print("Color del coche: ");
         color = scan.nextLine();
-        System.out.print("Precio de venta del coche: ");
-        precioDeVenta = Integer.parseInt(scan.nextLine());
+        do {
+            System.out.print("Precio de venta del coche: ");
+            try {
+                precioDeVenta = Integer.parseInt(scan.nextLine());
+                Coche c = new Coche(matricula,marca,modelo,color,precioDeVenta);
+                numberFormatException = false;
+                try {
+                    dao.insertar(c);
+                    System.out.println(c);
+                } catch (Exception e) {
+                    System.out.println(e.getMessage());
+                }
+            } catch (NumberFormatException e) {
+                numberFormatException = true;
+                System.out.println("Tienes que introducir un número.");
+            }
+        } while (numberFormatException);
 
-        Coche c = new Coche(matricula,marca,modelo,color,precioDeVenta);
-
-        try {
-            dao.insertar(c);
-            System.out.println(c);
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
     }
 
     private static void modificar() {
@@ -94,11 +110,19 @@ public class CocheInterface {
             c.setModelo(linea.isBlank() ? c.getModelo() : linea);
             System.out.print("Color del coche: "); linea = scan.nextLine();
             c.setColor(linea.isBlank() ? c.getColor() : linea);
-            System.out.print("Precio de venta del coche: "); linea = scan.nextLine();
-            c.setPrecioDeVenta(linea.isBlank() ? c.getPrecioDeVenta() : Integer.parseInt(linea));
+            do {
+                System.out.print("Precio de venta del coche: "); linea = scan.nextLine();
+                try {
+                    c.setPrecioDeVenta(linea.isBlank() ? c.getPrecioDeVenta() : Integer.parseInt(linea));
+                    dao.modificar(c);
+                    numberFormatException = false;
+                } catch (NumberFormatException e) {
+                    numberFormatException = true;
+                    System.out.println("Tienes que introducir un número.");
+                }
+            } while (numberFormatException);
 
 
-            dao.modificar(c);
         }
     }
 

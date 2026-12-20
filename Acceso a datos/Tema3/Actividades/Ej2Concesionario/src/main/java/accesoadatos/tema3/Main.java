@@ -6,7 +6,7 @@ create database concesionario;
 use concesionario;
     drop table if exists revision;
     drop table if exists coche;
-	drop table if exists cliente;
+    drop table if exists cliente;
 
     create table cliente (
         IdCliente int auto_increment primary key,

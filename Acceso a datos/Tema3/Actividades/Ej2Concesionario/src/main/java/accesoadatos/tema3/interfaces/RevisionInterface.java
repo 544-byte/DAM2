@@ -14,7 +14,7 @@ public class RevisionInterface {
     private static final RevisionDAO dao = new RevisionDAO();
     private static final CocheDAO coches = new CocheDAO();
     private static final Scanner scan = new Scanner(System.in);
-
+    private static boolean numberFormatException = false;
     public static void main() {
         int opcion;
         do {
@@ -37,9 +37,17 @@ public class RevisionInterface {
         } while (opcion != 0);
     }
     private static void buscar() {
-        System.out.print("Id de la revision: ");
-        Revision r = dao.buscarPorId(Integer.parseInt(scan.nextLine()));
-        System.out.println(r != null ? r : "No existe ninguna revision con ese id");
+        do {
+            System.out.print("Id de la revision: ");
+            try {
+                Revision r = dao.buscarPorId(Integer.parseInt(scan.nextLine()));
+                System.out.println(r != null ? r : "No existe ninguna revision con ese id");
+                numberFormatException = false;
+            } catch (NumberFormatException e) {
+                numberFormatException = true;
+                System.out.println("Tienes que introducir un número.");
+            }
+        } while (numberFormatException);
     }
     private static void borrar() {
         System.out.print("Id de la revision: ");
@@ -61,8 +69,17 @@ public class RevisionInterface {
 
         System.out.println("Selecciona el id del coche revisado: ");
         coches.listarTodos().forEach(System.out::println);
-        System.out.print("Id del coche: ");
-        coche = coches.buscarPorId(Integer.parseInt(scan.nextLine()));
+        do {
+            try {
+                System.out.print("Id del coche: ");
+                coche = coches.buscarPorId(Integer.parseInt(scan.nextLine()));
+                numberFormatException = false;
+            } catch (NumberFormatException e) {
+                numberFormatException = true;
+                System.out.println("Tienes que introducir un número.");
+                coche = new Coche();
+            }
+        } while (numberFormatException);
         System.out.print("¿Se ha cambiado el filtro?");
         try {
             cambioDeFiltro = leerBoolean();
@@ -128,17 +145,23 @@ public class RevisionInterface {
         System.out.println("\n1. Si\n2. No");
         String linea = scan.nextLine();
         boolean opt;
-        if (linea.isBlank()) {
-            throw new Exception("No hay dato");
-        }
-        switch (Integer.parseInt(linea)){
-            case 1 -> opt = true;
-            case 2 -> opt = false;
-            default -> {
-                System.out.println("1 o 2, no es tan dificil.");
-                opt = leerBoolean();
+        do {
+            try {
+                switch (Integer.parseInt(linea)){
+                    case 1 -> opt = true;
+                    case 2 -> opt = false;
+                    default -> {
+                        System.out.println("1 o 2, no es tan dificil.");
+                        opt = leerBoolean();
+                    }
+                }
+                numberFormatException = false;
+            } catch (NumberFormatException e) {
+                numberFormatException = true;
+                System.out.println("Tienes que introducir un número.");
+                opt = false;
             }
-        }
+        } while (numberFormatException);
         return opt;
     }
     

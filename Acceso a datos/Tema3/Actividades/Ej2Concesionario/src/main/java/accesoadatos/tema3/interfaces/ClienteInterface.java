@@ -5,6 +5,7 @@ import accesoadatos.tema3.HibernateUtil;
 import accesoadatos.tema3.entitites.Cliente;
 import jakarta.persistence.Column;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
 
@@ -12,6 +13,7 @@ public class ClienteInterface {
 
     private static final ClienteDAO dao = new ClienteDAO();
     private static final Scanner scan = new Scanner(System.in);
+    private static boolean numberFormatException = false;
     public static void main() {
         int opcion;
         do {
@@ -33,9 +35,17 @@ public class ClienteInterface {
         } while (opcion != 0);
     }
     private static void buscar() {
-        System.out.print("Id del cliente: ");
-        Cliente c = dao.buscarPorId(Integer.parseInt(scan.nextLine()));
-        System.out.println(c != null ? c : "No existe ningún cliente con ese id");
+        do {
+            System.out.print("Id del cliente: ");
+            try {
+                Cliente c = dao.buscarPorId(Integer.parseInt(scan.nextLine()));
+                System.out.println(c != null ? c : "No existe ningún cliente con ese id");
+                numberFormatException = false;
+            } catch (NumberFormatException e) {
+                numberFormatException = true;
+                System.out.println("Tienes que introducir un número.");
+            }
+        } while (numberFormatException);
     }
     private static void borrar() {
         System.out.print("Id del cliente: ");
@@ -63,17 +73,24 @@ public class ClienteInterface {
         direccion = scan.nextLine();
         System.out.print("Ciudad del cliente: ");
         ciudad = scan.nextLine();
-        System.out.print("Teléfono del cliente: ");
-        telefono = Integer.parseInt(scan.nextLine());
+        do {
+            System.out.print("Teléfono del cliente: ");
+            try {
+                telefono = Integer.parseInt(scan.nextLine());
+                Cliente c = new Cliente(nif,nombre,direccion,ciudad,telefono);
+                numberFormatException = false;
+                try {
+                    dao.insertar(c);
+                    System.out.println(c);
+                } catch (Exception e) {
+                    System.out.println(e.getMessage());
+                }
+            } catch (NumberFormatException e) {
+                numberFormatException = true;
+                System.out.println("Tienes que introducir un número.");
+            }
+        } while (numberFormatException);
 
-        Cliente c = new Cliente(nif,nombre,direccion,ciudad,telefono);
-
-        try {
-            dao.insertar(c);
-            System.out.println(c);
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
     }
 
     private static void modificar() {
@@ -91,10 +108,17 @@ public class ClienteInterface {
             c.setDireccion(linea.isBlank() ? c.getDireccion() : linea);
             System.out.print("Ciudad del cliente: "); linea = scan.nextLine();
             c.setCiudad(linea.isBlank() ? c.getCiudad() : linea);
-            System.out.print("Teléfono del cliente: "); linea = scan.nextLine();
-            c.setTelefono(linea.isBlank() ? c.getTelefono() : Integer.parseInt(linea));
-
-            dao.modificar(c);
+            do {
+                System.out.print("Teléfono del cliente: "); linea = scan.nextLine();
+                try {
+                    c.setTelefono(linea.isBlank() ? c.getTelefono() : Integer.parseInt(linea));
+                    dao.modificar(c);
+                    numberFormatException = false;
+                } catch (NumberFormatException e) {
+                    numberFormatException = true;
+                    System.out.println("Tienes que introducir un número.");
+                }
+            } while (numberFormatException);
         }
     }
 

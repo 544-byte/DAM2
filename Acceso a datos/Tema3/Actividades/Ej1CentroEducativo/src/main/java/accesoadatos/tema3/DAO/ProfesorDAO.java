@@ -19,7 +19,7 @@ public class ProfesorDAO {
 
     public List<Profesor> listarTodos () {
         return sf.fromSession(s ->
-                s.createQuery("from profesor").getResultList()
+                s.createQuery("from Profesor",Profesor.class).getResultList()
         );
     }
 

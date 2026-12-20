@@ -7,6 +7,7 @@ import java.util.List;
 
 @Entity
 @Table(name="coche")
+@NamedQuery(name="coche.porMatricula", query = "from Coche where matricula = :matricula")
 public class Coche {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -123,7 +124,7 @@ public class Coche {
                 ", modelo=" + modelo +
                 ", color=" + color +
                 ", precioDeVenta=" + precioDeVenta +
-                ", propietario=" + propietario.getIdCliente() +
+                ", propietario=" + (propietario != null ? propietario.getIdCliente() : "null") +
                 ", revisiones=" + String.join(",",revisiones.stream().map(revision -> Integer.toString(revision.getIdRevision())).toList()) +
                 "]}";
     }

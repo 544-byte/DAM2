@@ -112,7 +112,7 @@ public class Cliente {
                 ", direccion=" + direccion+
                 ", ciudad=" + ciudad+
                 ", telefono=" + telefono +
-                ", IdCoches=[" + String.join(",",coches.stream().map(coche -> Integer.toString(coche.getIdCoche())).toList()) +
-                "]}";
+                ", IdCoches=" + coches.stream().map(c -> "\n\t" + c).toList() +
+                "}";
     }
 }

@@ -47,10 +47,10 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Programa Alumno:");
-        ProgramaAlumno();
-        System.out.println("\n\n\nPrograma Profesor");
-        ProgramaProfesor();
+//        System.out.println("Programa Alumno:");
+//        ProgramaAlumno();
+//        System.out.println("\n\n\nPrograma Profesor");
+//        ProgramaProfesor();
         System.out.println("\n\n\nPrograma Asignatura");
         ProgramaAsignatura();
         HibernateUtil.cerrar();

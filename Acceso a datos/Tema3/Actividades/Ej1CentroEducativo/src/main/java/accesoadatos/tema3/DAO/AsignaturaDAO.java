@@ -19,7 +19,7 @@ public class AsignaturaDAO {
 
     public List<Asignatura> listarTodos () {
         return sf.fromSession(s ->
-                s.createQuery("from asignatura").getResultList()
+                s.createQuery("from Asignatura", Asignatura.class).getResultList()
         );
     }
 

@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name="alumno")
+@NamedQuery(name="Alumno.mayoresDeEdad",query = "from Alumno where edad >= 18 order by apellidos")
 public class Alumno {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
