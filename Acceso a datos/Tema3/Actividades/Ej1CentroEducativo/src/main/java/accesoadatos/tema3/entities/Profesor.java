@@ -13,7 +13,7 @@ public class Profesor {
     @Column(name="IdProfesor")
     private int idProfesor;
 
-    @Column(name="Nombre",length = 100 ,nullable = false)
+    @Column(name="Nombre",length = 50 ,nullable = false)
     private String nombre;
 
     @Column(name="Apellidos",length = 100 ,nullable = false)

@@ -8,7 +8,9 @@ import com.alejandro.pulse.domain.repository.TaskRepository
 
 class TaskRepositoryImplementation : TaskRepository {
 
-    var items = mutableListOf<TaskDTO>()
+    var items = mutableListOf<TaskDTO>(
+        TaskDTO()
+    )
     var lastId : Long = items.maxOfOrNull { it.id } ?: 0
 
     override fun createTask(task: TaskModel) {

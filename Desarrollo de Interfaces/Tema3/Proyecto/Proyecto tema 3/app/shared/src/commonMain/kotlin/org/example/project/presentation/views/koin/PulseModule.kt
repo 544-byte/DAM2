@@ -12,5 +12,4 @@ val pulseModule = module {
     viewModelOf(::TasksViewModel)
     viewModelOf(::EditTaskViewModel)
 
-
 }

@@ -15,9 +15,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -28,9 +25,11 @@ import org.example.project.presentation.viewmodel.RecetarioViewModel
 @OptIn(ExperimentalFlexBoxApi::class)
 @Composable
 fun RecetarioV(viewModel : RecetarioViewModel) {
+    val uiState by viewModel.uiState.collectAsState()
     val recetas = viewModel.uiState.collectAsState().value
 
     Box(Modifier.fillMaxSize()) {
+
         Row(
             Modifier.fillMaxWidth().align(Alignment.TopCenter),
             horizontalArrangement = Arrangement.Center

@@ -10,7 +10,7 @@ public class Alumno {
     @Column(name="IdAlumno")
     private int idAlumno;
 
-    @Column(name="Nombre",length = 100 ,nullable = false)
+    @Column(name="Nombre",length = 50 ,nullable = false)
     private String nombre;
 
     @Column(name="Apellidos",length = 100 ,nullable = false)
@@ -36,7 +36,7 @@ public class Alumno {
     }
 
     public void setIdAlumno(int idAlumno) {
-        idAlumno = idAlumno;
+        this.idAlumno = idAlumno;
     }
 
     public String getNombre() {

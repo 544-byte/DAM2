@@ -13,35 +13,28 @@ import com.alejandro.pulse.domain.usecase.task.GetTaskList
 import com.alejandro.pulse.presentation.viewmodel.EditTaskViewModel
 import com.alejandro.pulse.presentation.viewmodel.HomeViewModel
 import com.alejandro.pulse.presentation.viewmodel.TasksViewModel
+import org.koin.core.module.dsl.factoryOf
+import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.dsl.viewModelOf
+import org.koin.dsl.bind
 import org.koin.dsl.module
 
 val pulseModule = module {
 
-    single<TaskRepository> { TaskRepositoryImplementation() }
+    singleOf(::TaskRepositoryImplementation) bind TaskRepository::class
 
     // region TaskUseCases
-    factory { CreateTask(get()) }
-    factory { GetTaskList(get()) }
-    factory { GetRootTasks(get()) }
-    factory { GetChildren(get()) }
-    factory { GetTask(get()) }
-    factory { EditTask(get()) }
-    factory { DeleteTask(get()) }
+    factoryOf(::CreateTask)
+    factoryOf(::GetTaskList)
+    factoryOf(::GetRootTasks)
+    factoryOf(::GetChildren)
+    factoryOf(::GetTask)
+    factoryOf(::EditTask)
+    factoryOf(::DeleteTask)
 
-    single {
-        TaskUseCases(
-            createTask = get(),
-            getTaskList = get(),
-            getRootTasks = get(),
-            getChildren = get(),
-            getTask = get(),
-            editTasks = get(),
-            deleteTask = get()
-        )
-    }
+    singleOf(::TaskUseCases)
     // endregion
-
+    
     viewModelOf(::HomeViewModel)
     viewModelOf(::TasksViewModel)
     viewModelOf(::EditTaskViewModel)

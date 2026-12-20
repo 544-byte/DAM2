@@ -8,7 +8,7 @@ android-targetSdk = "37"
 
 androidx-activity = "1.13.0"
 androidx-lifecycle = "2.8.4"
-androidx-navigation = "2.8.0-alpha10"
+androidx-navigation = "2.9.0-beta01"
 androidx-testRunner = "1.7.0"
 
 composeMultiplatform = "1.13.0"

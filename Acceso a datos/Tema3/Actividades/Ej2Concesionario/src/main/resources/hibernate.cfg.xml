@@ -14,5 +14,8 @@
         <property name="hibernate.show_sql">true</property>
         <property name="hibernate.format_sql">true</property>
         <!-- Clases mapeadas -->
+        <mapping class="accesoadatos.tema3.entitites.Revision"/>
+        <mapping class="accesoadatos.tema3.entitites.Cliente"/>
+        <mapping class="accesoadatos.tema3.entitites.Coche"/>
     </session-factory>
 </hibernate-configuration>

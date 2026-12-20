@@ -18,6 +18,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.alejandro.pulse.presentation.state.TaskState
+import com.alejandro.pulse.presentation.state.TasksUiState
 import com.alejandro.pulse.presentation.view.theme.LavenderBackground
 import com.alejandro.pulse.presentation.view.theme.LavenderPrimaryContainer
 import com.alejandro.pulse.presentation.viewmodel.TasksViewModel
@@ -29,7 +30,7 @@ fun TaskList(
     viewModel: TasksViewModel = koinViewModel()
 ){
     val uiState = viewModel.uiState.collectAsState()
-    val items = uiState.value.items
+    val items = (uiState.value as TasksUiState.Success).tasks
 
 
     Column(Modifier.padding(20.dp,0.dp)) {
